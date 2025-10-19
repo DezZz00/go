@@ -28,6 +28,9 @@ func Connect(cfg *config.Config) error {
 func RunMigrations() error {
 	err := DB.AutoMigrate(
 		&models.User{},
+		&models.LearningMode{},
+		&models.LearningMaterial{},
+		&models.LearningProgress{},
 	)
 	if err != nil {
 		return err
